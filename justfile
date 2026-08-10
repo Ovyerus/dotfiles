@@ -2,6 +2,9 @@
 default:
   just --list
 
+update:
+  nix flake update
+
 [linux]
 boot:
   sudo nixos-rebuild boot -L

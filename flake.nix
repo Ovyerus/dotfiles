@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    omp-nix = {
+      url = "git+https://git.molez.org/mandlm/omp-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     iosevka-solai = {
       url = "github:ovyerus/iosevka-solai";
       inputs.nixpkgs.follows = "nixpkgs";

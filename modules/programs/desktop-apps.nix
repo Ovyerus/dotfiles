@@ -35,7 +35,7 @@ delib.module {
       material-maker
       oversteer
       p7zip
-      picard
+      # picard
       pinta
       piper
       podman-tui
