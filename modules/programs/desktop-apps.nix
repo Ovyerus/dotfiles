@@ -32,6 +32,7 @@ delib.module {
       lunacy
       # lutris
       # mixxx
+      material-maker
       oversteer
       p7zip
       picard
@@ -54,6 +55,7 @@ delib.module {
       slack
       vlc
       vorta
+      vpkedit
       winetricks
       yt-dlp
       yubioath-flutter

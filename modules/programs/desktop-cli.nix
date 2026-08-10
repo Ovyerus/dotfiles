@@ -35,14 +35,16 @@ delib.module {
       flake = "/etc/nixos";
     };
 
-    environment.systemPackages = with pkgs.gst_all_1; [
-      gstreamer
-      # gst-vaapi
-      gst-libav
-      gst-plugins-good
-      gst-plugins-ugly
-      gst-plugins-bad
-    ];
+    environment.systemPackages =
+      (with pkgs.gst_all_1; [
+        gstreamer
+        # gst-vaapi
+        gst-libav
+        gst-plugins-good
+        gst-plugins-ugly
+        gst-plugins-bad
+      ])
+      ++ (with pkgs; [wineWow64Packages.stable zenity]);
   };
 
   darwin.ifEnabled = {myconfig, ...}: {
