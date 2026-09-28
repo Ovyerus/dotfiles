@@ -31,7 +31,7 @@ delib.module {
       libreoffice
       losslesscut-bin
       lunacy
-      # lutris
+      lutris
       # mixxx
       # material-maker
       oversteer
