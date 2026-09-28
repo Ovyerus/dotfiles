@@ -5,7 +5,7 @@ delib.module {
   options = delib.singleEnableOption true;
 
   home.ifEnabled = {
-    xdg.configFile."zed/themes/dolch.json".source = ../../files/zed/dolch.json;
+    xdg.configFile."zed/themes/solai.json".source = ../../files/zed/solai.json;
 
     programs.zed-editor = {
       enable = true;
@@ -61,8 +61,8 @@ delib.module {
         tab_size = 2;
         theme = {
           mode = "system";
-          light = "Dolch Light";
-          dark = "Dolch";
+          light = "Solai Tide Light";
+          dark = "Solai Tide Dark";
         };
         format_on_save = "on";
 
