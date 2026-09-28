@@ -18,7 +18,6 @@ delib.module {
 
     environment.etc."1password/custom_allowed_browsers" = {
       text = ''
-        vivaldi-bin
         zen
         zen-bin
       '';
