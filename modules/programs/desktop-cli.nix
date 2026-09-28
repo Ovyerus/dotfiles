@@ -18,7 +18,7 @@ delib.module {
     hexyl
     lazydocker
     macchina
-    minio-client
+    # minio-client
     mix2nix
     minisign
     mtr

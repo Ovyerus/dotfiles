@@ -11,7 +11,7 @@ delib.module {
   home.ifEnabled = {
     home.packages = with pkgs; [
       alejandra
-      audacity
+      # audacity
       blender
       btop # TODO: module & options
       # bruno
@@ -20,6 +20,7 @@ delib.module {
       #   withOpenASAR = true;
       #   withVencord = true;
       # })
+      comfyui
       vesktop
       gajim
       glaxnimate
@@ -32,7 +33,7 @@ delib.module {
       lunacy
       # lutris
       # mixxx
-      material-maker
+      # material-maker
       oversteer
       p7zip
       # picard
