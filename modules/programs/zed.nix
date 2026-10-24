@@ -59,12 +59,24 @@ delib.module {
         "elixir-snippets"
       ];
 
+      userKeymaps = [
+        {
+          # Match editor.acceptSuggestionOnEnter = off; Tab still completes.
+          context = "Editor && showing_completions";
+          bindings.enter = "editor::Newline";
+        }
+      ];
+
       userSettings = {
+        load_direnv = "direct";
         disable_ai = true;
         auto_update = false;
         base_keymap = "VSCode";
         icon_theme = "Base Charmed Icons";
-        prettier.allowed = true;
+        prettier = {
+          allowed = true;
+          proseWrap = "always";
+        };
         autoscroll_on_clicks = true;
         ui_font_size = 16;
         buffer_font_size = 16.0;
@@ -79,7 +91,20 @@ delib.module {
         };
         sticky_scroll.enabled = true;
         minimap.show = "never";
-        use_system_path_prompts = true;
+        cursor_animation.enabled = true;
+        use_system_path_prompts = false;
+        project_panel = {
+          dock = "left";
+          indent_size = 16;
+          indent_guides.show = "always";
+        };
+        diagnostics.inline = {
+          enabled = true;
+          max_severity = "warning";
+        };
+        diff_view_style = "split";
+        minimum_split_diff_width = 0;
+        line_ending = "prefer_lf";
         file_types.tailwindcss = ["*.css"];
         colorize_brackets = false;
         show_whitespaces = "none";
@@ -92,6 +117,15 @@ delib.module {
           dark = "Solai Tide Dark";
         };
         format_on_save = "on";
+
+        lsp = {
+          elixir-ls.settings = {
+            suggestSpecs = false;
+            fetchDeps = false;
+            mixEnv = "dev";
+          };
+          vtsls.settings.typescript.updateImportsOnFileMove.enabled = "never";
+        };
 
         languages = {
           Nix = {
