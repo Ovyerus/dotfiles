@@ -1,6 +1,5 @@
 {
   delib,
-  lib,
   pkgs,
   ...
 }:
@@ -93,8 +92,6 @@ delib.module {
           show-cryptographic-signatures = true;
           conflict-marker-style = "git";
           # diff-formatter = "delta";
-          editor = "codium -w";
-          merge-editor = lib.mkForce "vscodium";
         };
 
         revset-aliases = {

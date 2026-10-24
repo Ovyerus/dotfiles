@@ -10,6 +10,19 @@ configurations. But there's nothing stopping you if you really want to do that.
 
 NixOS and nix-darwin entrypoints are in [./flake.nix](./flake.nix).
 
+## Default editor
+
+`myconfig.programs.editor.default` selects `"zed"` (the default) or `"vscodium"`
+for `EDITOR`, `VISUAL`, Git, GitHub CLI, and jj, including jj's merge editor.
+For example, to switch a host back to VSCodium, add this to its `delib.host`:
+
+```nix
+myconfig.programs.editor.default = "vscodium";
+```
+
+The selected editor's program module must remain enabled. Both editors can stay
+installed; this option only changes which one other tools launch.
+
 ## License
 
 All data in this repository is available in the public domain via the

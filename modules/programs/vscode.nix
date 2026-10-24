@@ -10,8 +10,6 @@ delib.module {
   options = delib.singleEnableOption true;
 
   home.ifEnabled = {
-    home.sessionVariables.EDITOR = "codium --wait";
-
     programs.vscodium = {
       enable = true;
       mutableExtensionsDir = false;
