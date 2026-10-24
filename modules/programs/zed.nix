@@ -1,4 +1,8 @@
-{delib, ...}:
+{
+  delib,
+  pkgs,
+  ...
+}:
 delib.module {
   name = "programs.zed";
 
@@ -9,6 +13,29 @@ delib.module {
 
     programs.zed-editor = {
       enable = true;
+      extraPackages = with pkgs; [
+        # npm-backed web servers, Tailwind, ESLint, and Prettier.
+        nodejs
+
+        # ElixirLS, mix format, and the Erlang/Ruby extension runtimes.
+        beamPackages.elixir
+        beamPackages.erlang
+        beamPackages.rebar3
+        elixir-ls
+        erlang-language-platform
+        ruby
+
+        # Prefer Nix-built native servers to downloaded Linux binaries.
+        docker-language-server
+        just-lsp
+        taplo
+        tinymist
+
+        # Explicitly configured Nix language servers and formatter.
+        nil
+        nixd
+        alejandra
+      ];
       extensions = [
         "html"
         "toml"
