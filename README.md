@@ -52,6 +52,65 @@ stop it before starting the service. Do not run two daemons against the same
 state directory. While service-managed, use `systemctl --user restart albedo`
 rather than accepting a CLI prompt to replace its daemon with another build.
 
+## Voxtype
+
+`myconfig.programs.voxtype.enable` is opt-in and enabled only on `wallsocket`.
+The setup adapts [orual's profile](https://github.com/orual/flake/tree/942bdcbbca41cfab5cec85da74ee76184155e4db/modules/home/profiles/voxtype):
+local English Cohere Transcribe FP16 dictation and meetings, a GTK4 recording
+indicator, and an isolated meeting launcher. The upstream flake supplies the CPU
+ONNX package; Home Manager's native `services.voxtype` supplies the service because
+the pinned upstream module's engine enum omits Cohere. No CUDA/MIGraphX acceleration
+is enabled. Cohere transcribes after recording stops, rather than streaming text.
+Model revisions and hashes are pinned in `files/voxtype/models.nix`, including
+the small GTCRN meeting enhancer that upstream otherwise downloads on first use.
+Expect several GB of model downloads and RAM use. Only the selected engine's
+models are fetched. To switch both dictation and meetings to Parakeet, set:
+
+```nix
+myconfig.programs.voxtype.engine = "parakeet";
+```
+
+That uses Parakeet Unified streaming for dictation and TDT v3 for meetings. The
+default is `"cohere"`, using the same Cohere model for dictation and meetings.
+
+`voxtype.service` starts with the graphical session and restarts on failure.
+Recording starts only when requested. On KDE, **Meta+Alt+V** toggles dictation;
+**Meta+Alt+Shift+V** cancels it. The same actions are available in the app launcher.
+These desktop-entry shortcut defaults are adjustable in KDE's Shortcuts settings;
+existing user assignments win. Meta+G is left to Grid View. After applying the
+configuration, log out and back in for the shortcuts and new `uinput` group to apply.
+
+Dotool types into the focused window, falling back to the Wayland clipboard.
+Only `/dev/uinput` access is granted, not raw-keyboard access via the `input` group.
+Voxtype's built-in keyboard listener stays disabled. Unlike the friend's profile,
+voice-triggered Enter and experimental backspace/retype corrections are disabled.
+Keep the intended text field focused; Parakeet streaming types while you speak.
+
+```sh
+systemctl --user status voxtype.service
+journalctl --user -u voxtype.service
+voxtype record toggle  # same as the KDE shortcut
+voxtype record cancel
+```
+
+Meetings are manual, not another automatic service. Start `voxtype-meeting daemon`
+in a terminal, then control it from another:
+
+```sh
+voxtype-meeting start --title "Meeting"
+voxtype-meeting stop
+voxtype-meeting list
+```
+
+The launcher isolates its control sockets from dictation while preserving the
+real PipeWire/PulseAudio sockets. It captures the default microphone and output
+monitor only during a meeting, attributing speakers by source, not ML voice ID.
+Meetings use 30-second chunks, a three-hour limit, no retained audio, and no AI
+summaries. Transcripts remain under `~/.local/share/voxtype/meetings` (or the
+corresponding XDG data directory) until manually removed; they are not auto-pruned.
+Stop the meeting before closing its daemon terminal. Recording other people still
+requires their consent.
+
 ## Kitty
 
 Kitty uses Iosevka Solai Term at 12pt, 8px padding, and 75% opacity (iTerm's 25%

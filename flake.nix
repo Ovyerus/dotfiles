@@ -33,6 +33,11 @@
       flake = false;
     };
 
+    voxtype = {
+      url = "github:peteonrails/voxtype";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     omp-nix = {
       url = "git+https://git.molez.org/mandlm/omp-nix?rev=23c102db72875695f31bc46b0911298a8e2bf96f";
       inputs.nixpkgs.follows = "nixpkgs";
