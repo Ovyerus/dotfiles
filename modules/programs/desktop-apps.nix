@@ -20,6 +20,7 @@ delib.module {
       #   withOpenASAR = true;
       #   withVencord = true;
       # })
+      chiri
       comfyui
       vesktop
       gajim
