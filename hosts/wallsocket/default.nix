@@ -2,6 +2,8 @@
 delib.host {
   name = "wallsocket";
 
+  myconfig.programs.albedo.enable = true;
+
   nixos = {
     # Force packages to be built with AMD ROCM support for better hardware compatibility.
     # Means more stuff needs to be built from scratch, but faster performance for things so worth it.

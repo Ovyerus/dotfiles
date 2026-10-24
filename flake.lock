@@ -1,5 +1,34 @@
 {
   "nodes": {
+    "albedo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790877387,
+        "narHash": "sha256-73EZF1FFaakoKECVpjUFUJcwHjcG5UJQTaCEOfGlz/c=",
+        "ref": "master",
+        "rev": "6c003b5dcbdd51609a2b5779acbd471330c2da61",
+        "revCount": 351,
+        "type": "git",
+        "url": "https://tangled.org/okami.mom/albedo"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "https://tangled.org/okami.mom/albedo"
+      }
+    },
+    "albedo-usage-core": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-UVsepzVfYIDXUsoAH4KRdAWkeFPylUurWWXFw2Ereqc=",
+        "type": "file",
+        "url": "https://api.next.tangled.org/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3A2lf7buutfnfcucljnmaypf7u&ref=1a4bff9&format=tar.gz&prefix=provide-usage-main"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://api.next.tangled.org/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3A2lf7buutfnfcucljnmaypf7u&ref=1a4bff9&format=tar.gz&prefix=provide-usage-main"
+      }
+    },
     "denix": {
       "inputs": {
         "home-manager": [
@@ -382,6 +411,8 @@
     },
     "root": {
       "inputs": {
+        "albedo": "albedo",
+        "albedo-usage-core": "albedo-usage-core",
         "denix": "denix",
         "dw-proton": "dw-proton",
         "home-manager": "home-manager",

@@ -23,6 +23,35 @@ myconfig.programs.editor.default = "vscodium";
 The selected editor's program module must remain enabled. Both editors can stay
 installed; this option only changes which one other tools launch.
 
+## Albedo
+
+`myconfig.programs.albedo.enable` is opt-in and enabled only on `wallsocket`.
+It installs `albedo` and starts `albedo.service` as the normal user with the
+Linux graphical session. It stops at logout; no root service or lingering is
+configured. Crashes restart after five seconds.
+
+Albedo keeps its existing state and credentials in `~/.albedo`. The service
+creates a fresh local client token at runtime; no credentials are stored in Nix.
+Its PATH includes the Home Manager profile and system packages.
+
+The Git source is pinned from `master` on Tangled. It is a non-flake input because
+upstream's archive URL shorthand fails under Lix; `default.nix` is upstream's
+supported package entrypoint. The separate `albedo-usage-core` archive pin must
+stay in sync with Albedo's own `usage-core` input when updating it. That pinned
+source is built with Zig 0.16 rather than nixpkgs' rolling default.
+
+After applying the configuration, inspect it with:
+
+```sh
+systemctl --user status albedo.service
+journalctl --user -u albedo.service
+```
+
+If a manually started daemon is already using `~/.albedo`, finish its work and
+stop it before starting the service. Do not run two daemons against the same
+state directory. While service-managed, use `systemctl --user restart albedo`
+rather than accepting a CLI prompt to replace its daemon with another build.
+
 ## Kitty
 
 Kitty uses Iosevka Solai Term at 12pt, 8px padding, and 75% opacity (iTerm's 25%

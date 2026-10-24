@@ -19,6 +19,20 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    albedo = {
+      url = "git+https://tangled.org/okami.mom/albedo?ref=master";
+      # Upstream's archive URL shorthand is not accepted by Lix; use default.nix.
+      flake = false;
+    };
+
+    # Keep this revision in sync with Albedo's usage-core input.
+    albedo-usage-core = {
+      # default.nix expects the raw archive, not an already-unpacked source tree.
+      type = "file";
+      url = "https://api.next.tangled.org/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3A2lf7buutfnfcucljnmaypf7u&ref=1a4bff9&format=tar.gz&prefix=provide-usage-main";
+      flake = false;
+    };
+
     omp-nix = {
       url = "git+https://git.molez.org/mandlm/omp-nix?rev=23c102db72875695f31bc46b0911298a8e2bf96f";
       inputs.nixpkgs.follows = "nixpkgs";
