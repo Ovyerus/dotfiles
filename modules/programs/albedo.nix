@@ -6,11 +6,12 @@
   pkgs,
   ...
 }: let
-  albedo = pkgs.callPackage (inputs.albedo + "/default.nix") {
-    usage-core = inputs.albedo-usage-core;
-    # The pinned usage-core requires Zig 0.16, not nixpkgs' rolling default.
-    zig = pkgs.zig_0_16;
-  };
+  # albedo = pkgs.callPackage (inputs.albedo + "/default.nix") {
+  #   usage-core = inputs.albedo-usage-core;
+  #   # The pinned usage-core requires Zig 0.16, not nixpkgs' rolling default.
+  #   zig = pkgs.zig_0_16;
+  # };
+  albedo = inputs.albedo.packages.${pkgs.stdenv.hostPlatform.system}.default;
   daemon = "${albedo.daemon}/bin/albedo-daemon";
   startDaemon = pkgs.writeShellScript "albedo-service" ''
     set -euo pipefail
