@@ -35,7 +35,7 @@ delib.module {
       enable = true;
       # dnssec = "true";
       settings.Resolve = {
-        Domains = ["~."];
+        # Leave DNS routing domains to per-link managers such as Tailscale.
         FallbackDNS = cfg.nameservers;
       };
       # dnsovertls = "trues";
