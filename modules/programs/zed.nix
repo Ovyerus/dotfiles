@@ -67,6 +67,7 @@ delib.module {
         }
       ];
 
+      mutableUserSettings = true; # temporary
       userSettings = {
         load_direnv = "direct";
         disable_ai = true;
