@@ -11,7 +11,7 @@ boot:
 
 [linux]
 switch:
-  sudo nixos-rebuild switch -L
+  sudo nixos-rebuild switch -L --show-trace
 
 [macos]
 switch:
