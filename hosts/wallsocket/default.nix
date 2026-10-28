@@ -4,6 +4,7 @@ delib.host {
 
   myconfig.programs.albedo.enable = true;
   myconfig.programs.voxtype.enable = true;
+  myconfig.programs.voxtype.engine = "parakeet";
 
   nixos = {
     # Force packages to be built with AMD ROCM support for better hardware compatibility.

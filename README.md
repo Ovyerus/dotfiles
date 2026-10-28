@@ -56,7 +56,7 @@ rather than accepting a CLI prompt to replace its daemon with another build.
 
 `myconfig.programs.voxtype.enable` is opt-in and enabled only on `wallsocket`.
 The setup adapts [orual's profile](https://github.com/orual/flake/tree/942bdcbbca41cfab5cec85da74ee76184155e4db/modules/home/profiles/voxtype):
-local English Cohere Transcribe FP16 dictation and meetings, a GTK4 recording
+local English dictation and meetings, a GTK4 recording
 indicator, and an isolated meeting launcher. The upstream flake supplies the CPU
 ONNX package; Home Manager's native `services.voxtype` supplies the service because
 the pinned upstream module's engine enum omits Cohere. No CUDA/MIGraphX acceleration
@@ -72,6 +72,8 @@ myconfig.programs.voxtype.engine = "parakeet";
 
 That uses Parakeet Unified streaming for dictation and TDT v3 for meetings. The
 default is `"cohere"`, using the same Cohere model for dictation and meetings.
+`wallsocket` currently selects `"parakeet"` to try streaming dictation. Remove its
+`engine` override to return both dictation and meetings to Cohere.
 
 `voxtype.service` starts with the graphical session and restarts on failure.
 Recording starts only when requested. On KDE, **Meta+Alt+V** toggles dictation;
