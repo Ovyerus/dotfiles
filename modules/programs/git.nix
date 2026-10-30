@@ -91,8 +91,15 @@ delib.module {
           default-command = "log";
           show-cryptographic-signatures = true;
           conflict-marker-style = "git";
-          # diff-formatter = "delta";
         };
+
+        # jjui captures jj output, so use Delta as a formatter rather than a pager.
+        "--scope" = [
+          {
+            "--when".environments = ["JJUI"];
+            ui.diff-formatter = "delta";
+          }
+        ];
 
         revset-aliases = {
           "closest_bookmark(to)" = "heads(::to & bookmarks())";
