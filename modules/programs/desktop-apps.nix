@@ -32,7 +32,16 @@ delib.module {
       libreoffice
       losslesscut-bin
       lunacy
-      lutris
+      # GTK2 is a deprecated legacy-game runtime, not Lutris's GTK3 UI.
+      (lutris.override {
+        buildFHSEnv = args:
+          pkgs.buildFHSEnv (args
+            // {
+              multiPkgs = packages:
+                builtins.filter (package: package != null)
+                (args.multiPkgs (packages // {gtk2 = null;}));
+            });
+      })
       # mixxx
       # material-maker
       oversteer
