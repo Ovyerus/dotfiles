@@ -70,6 +70,7 @@ delib.module {
       winetricks
       yt-dlp
       yubioath-flutter
+      zotero
     ];
   };
 }
