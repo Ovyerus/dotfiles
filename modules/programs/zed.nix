@@ -56,6 +56,7 @@ delib.module {
         "wakatime"
         "charmed-icons"
         "erlang"
+        "gleam"
         "elixir-snippets"
       ];
 
