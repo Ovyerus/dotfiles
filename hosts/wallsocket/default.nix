@@ -3,7 +3,7 @@ delib.host {
   name = "wallsocket";
 
   myconfig.programs.albedo.enable = true;
-  myconfig.programs.voxtype.enable = true;
+  myconfig.programs.voxtype.enable = false;
   myconfig.programs.voxtype.engine = "parakeet";
 
   nixos = {
