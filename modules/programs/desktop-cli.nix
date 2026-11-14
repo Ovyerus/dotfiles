@@ -44,7 +44,7 @@ delib.module {
         gst-plugins-ugly
         gst-plugins-bad
       ])
-      ++ (with pkgs; [wineWow64Packages.stable zenity]);
+      ++ (with pkgs; [wineWow64Packages.stable zenity libgpg-error]);
   };
 
   darwin.ifEnabled = {myconfig, ...}: {
