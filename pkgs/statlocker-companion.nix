@@ -12,6 +12,9 @@
   libsoup_3,
   libgpg-error,
   alsa-lib,
+  libglvnd,
+  desktop-file-utils,
+  xdg-utils,
   ...
 }: let
   version = "1.2.0";
@@ -37,6 +40,8 @@ in
     src = extracted;
     nativeBuildInputs = [autoPatchelfHook wrapGAppsHook3 makeWrapper];
     buildInputs = [alsa-lib webkitgtk_4_1 libsoup_3 libgpg-error];
+    # libepoxy loads GLES/EGL dynamically; DT_NEEDED alone cannot discover them.
+    appendRunpaths = ["${lib.getLib libglvnd}/lib"];
     dontBuild = true;
     dontStrip = true;
 
@@ -69,6 +74,7 @@ in
         --set GTK_IM_MODULE_FILE "$app/lib/gtk-3.0/3.0.0/immodules.cache" \
         --set GDK_PIXBUF_MODULE_FILE "$pixbuf/loaders.cache" \
         --set GIO_EXTRA_MODULES "$app/lib/x86_64-linux-gnu/gio/modules" \
+        --prefix PATH : ${lib.makeBinPath [desktop-file-utils xdg-utils]} \
         --prefix PATH : $out/libexec/statlocker-companion \
         --run 'export OWD="''${OWD:-$PWD}"; cd ${placeholder "out"}/usr'
       runHook postInstall
