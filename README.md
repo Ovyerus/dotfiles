@@ -52,6 +52,58 @@ stop it before starting the service. Do not run two daemons against the same
 state directory. While service-managed, use `systemctl --user restart albedo`
 rather than accepting a CLI prompt to replace its daemon with another build.
 
+## Statlocker Companion
+
+`myconfig.programs.statlocker-companion.enable` is opt-in and enabled only on
+`wallsocket`. It installs the pinned Linux companion natively, without the
+AppImage FHS user namespace that prevents it reading Proton game processes.
+Launch `statlocker-companion` or its desktop entry; do not launch the original
+AppImage alongside it.
+
+Version 1.2.0 uses the manually downloaded AppImage as a hash-checked source.
+Seed it once before building (already done on wallsocket):
+
+```sh
+nix store add-file --name statlocker-companion_1.2.0_amd64.AppImage \
+  ~/Downloads/statlocker-companion_amd64.AppImage
+```
+
+The installation keeps the existing companion settings, database, and clips.
+It does not start automatically or change capture preferences. Keep in-app
+automatic installation of updates disabled and update the pinned package
+instead. The launcher supplies its immutable Nix-store path for protocol
+registration, so browser callbacks return through the native wrapper; launch
+`statlocker-companion` once after a package update to refresh that handler.
+The vendor updater may still check for releases, but cannot replace the
+read-only Nix-store package.
+
+The native GPU Screen Recorder module manages a root-owned
+`/run/wrappers/bin/gsr-kms-server` with `cap_sys_admin+ep`. This powerful
+capability is confined to the immutable KMS helper, not the companion or a
+user-writable AppImage runtime. The companion copies a minimal compatibility
+tree into its normal `gsr` cache: an unprivileged `/bin/sh` forwarder calls
+`/run/current-system/sw/bin/gpu-screen-recorder`, and the KMS helper is a symlink
+to `/run/wrappers/bin/gsr-kms-server`. Those stable paths follow system upgrades
+without cached references to garbage-collected store packages. The vendor's
+portable recorder, self-modifying hooks, and private libraries are not used.
+An app-private copy adapter keeps only the copied runtime directories writable;
+all unrelated copy operations retain ordinary `cp` behavior.
+
+It permits monitor capture; recording still needs to be verified explicitly
+after applying the configuration. No global ptrace-policy relaxation is
+configured. If the compatibility script itself changes, remove only the
+`gsr/.statlocker-src` marker while the companion is stopped so it refreshes that
+runtime; the app's vendor cache key uses file size and mtime, not content.
+
+Before the first native launch, remove the previous manual capability from the
+old downloaded helper, while it is still the original regular file:
+
+```sh
+sudo setcap -r ~/.local/share/statlocker-companion/gsr/bin/gsr-kms-server
+```
+
+Do not run that cleanup against a symlink to `/run/wrappers` or the Nix store.
+
 ## Voxtype
 
 `myconfig.programs.voxtype.enable` is opt-in and enabled only on `wallsocket`.
