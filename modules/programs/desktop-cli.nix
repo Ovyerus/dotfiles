@@ -23,7 +23,7 @@ delib.module {
     minisign
     mtr
     nix-output-monitor
-    # opencode
+    opencode
     pgcli
     rage
     systemctl-tui
