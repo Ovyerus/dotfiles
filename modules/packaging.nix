@@ -21,7 +21,12 @@ delib.module {
       enable = true;
       binfmt = true;
       package = pkgs.appimage-run.override {
-        extraPkgs = _: [xdotool3 pkgs.webkitgtk_4_1 pkgs.libsoup_3];
+        extraPkgs = _: [
+          xdotool3
+          pkgs.webkitgtk_4_1
+          pkgs.libsoup_3
+          pkgs.libgpg-error
+        ];
       };
     };
   };
