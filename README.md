@@ -26,31 +26,32 @@ installed; this option only changes which one other tools launch.
 ## Albedo
 
 `myconfig.programs.albedo.enable` is opt-in and enabled only on `wallsocket`.
-It installs `albedo` and starts `albedo.service` as the normal user with the
-Linux graphical session. It stops at logout; no root service or lingering is
-configured. Crashes restart after five seconds.
+The Denix adapter imports `inputs.albedo.homeModules.default` and enables its
+client and Linux daemon service. Local overrides keep the existing graphical
+session start/stop policy, private umask, and access to system commands alongside
+the upstream profile/Nix PATH.
 
-Albedo keeps its existing state and credentials in `~/.albedo`. The service
-creates a fresh local client token at runtime; no credentials are stored in Nix.
-Its PATH includes the Home Manager profile and system packages.
+The pinned Tangled `main` flake supplies both the package and Home Manager module.
+Upstream owns the daemon launch, authentication, restart handling, and shutdown
+policy; no custom daemon wrapper or token generator remains. It uses
+`KillMode=process` so daemon stops do not kill session kernels, restarts crashes
+after three seconds, and avoids retrying a home already owned by another daemon.
 
-The Git source is pinned from `master` on Tangled. It is a non-flake input because
-upstream's archive URL shorthand fails under Lix; `default.nix` is upstream's
-supported package entrypoint. The separate `albedo-usage-core` archive pin must
-stay in sync with Albedo's own `usage-core` input when updating it. That pinned
-source is built with Zig 0.16 rather than nixpkgs' rolling default.
+Albedo keeps its existing state and credentials in `~/.albedo`. No declarative
+settings, skills, or MCP imports are enabled here, so activation does not merge
+or replace the existing JSON configuration or credentials.
 
 After applying the configuration, inspect it with:
 
 ```sh
 systemctl --user status albedo.service
-journalctl --user -u albedo.service
+tail -f ~/.albedo/daemon.log
 ```
 
-If a manually started daemon is already using `~/.albedo`, finish its work and
-stop it before starting the service. Do not run two daemons against the same
-state directory. While service-managed, use `systemctl --user restart albedo`
-rather than accepting a CLI prompt to replace its daemon with another build.
+Apply service changes through a normal rebuild when ready. Finish active work
+before applying, since changing the unit can restart the daemon.
+If a standalone daemon already owns `~/.albedo`, stop it when ready before the
+service takes over; do not run two daemons against the same state directory.
 
 ## Statlocker Companion
 
