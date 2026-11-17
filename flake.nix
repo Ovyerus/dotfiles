@@ -23,6 +23,11 @@
       url = "git+https://tangled.org/okami.mom/albedo?ref=main";
     };
 
+    grimoire = {
+      url = "github:Slush97/grimoire";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     voxtype = {
       url = "github:peteonrails/voxtype";
       inputs.nixpkgs.follows = "nixpkgs";
