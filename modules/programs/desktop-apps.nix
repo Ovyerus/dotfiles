@@ -66,6 +66,7 @@ delib.module {
         protonup-qt
         qbittorrent
         qimgv
+        remmina
         slack
         vlc
         vorta
