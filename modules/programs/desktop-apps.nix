@@ -24,7 +24,7 @@ delib.module {
         #   withVencord = true;
         # })
         chiri
-        comfyui
+        # comfyui
         vesktop
         gajim
         glaxnimate
