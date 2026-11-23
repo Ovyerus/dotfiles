@@ -1,6 +1,7 @@
 {
   delib,
   inputs,
+  host,
   lib,
   pkgs,
   ...
@@ -76,6 +77,7 @@ delib.module {
         yubioath-flutter
         zotero
       ]
+      ++ lib.optionals (host.name == "wallsocket") [rustdesk]
       ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
         inputs.grimoire.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
