@@ -77,7 +77,17 @@ delib.module {
         yubioath-flutter
         zotero
       ]
-      ++ lib.optionals (host.name == "wallsocket") [rustdesk]
+      ++ lib.optionals (host.name == "wallsocket") [
+        (pkgs.symlinkJoin {
+          name = "rustdesk-with-xdo";
+          paths = [pkgs.rustdesk];
+          nativeBuildInputs = [pkgs.makeWrapper];
+          postBuild = ''
+            wrapProgram $out/bin/rustdesk \
+              --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [pkgs.xdotool]}
+          '';
+        })
+      ]
       ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
         inputs.grimoire.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
