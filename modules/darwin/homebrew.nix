@@ -40,7 +40,6 @@ delib.module {
       # Actually searches symlinks for apps, compared to Alfred.
       "raycast"
       "swiftformat-for-xcode"
-      "tailscale-app"
       # "vorta"
       "vesktop"
       "zen"

@@ -21,6 +21,101 @@ These remain deployment commands: `switch` activates the configuration and
 `boot` changes the next-boot generation. Monitoring does not change the target
 selection or make either command a validation-only build.
 
+## Darwin Tailscale SSH
+
+`setsuna` and `shimmer` use nix-darwin's CLI-only `tailscaled` service through
+`myconfig.tailscale.enable`. The Homebrew GUI and its Fish alias are removed.
+Tailscale SSH is supported by this variant, not the macOS GUI variants. Apple's
+Remote Login setting is unchanged: this does not enable a separate LAN-facing
+OpenSSH server. Any previously enabled Remote Login remains your responsibility.
+
+The CLI variant has no menu-bar UI and cannot use exit nodes on macOS (it can
+advertise one). It also lacks the GUI's automatic updates; update through Nix.
+See the [variant comparison](https://tailscale.com/docs/concepts/macos-variants)
+and [Tailscale SSH documentation](https://tailscale.com/docs/features/tailscale-ssh).
+
+### One-time migration, on each Mac
+
+Do this at the Mac, not over its Tailscale connection. Removing the GUI and
+rebooting disconnects the old VPN. No authentication keys are stored in Nix.
+
+1. While the GUI VPN still works, build the new configuration so dependencies
+   and remote-builder outputs are cached. On `setsuna`:
+   ```sh
+   nix build --no-link .#darwinConfigurations.setsuna.system
+   nix develop -c nom --help
+   ```
+   On `shimmer`, use `.#darwinConfigurations.shimmer.system` instead.
+2. Disconnect and quit Tailscale. Uninstall the Homebrew GUI:
+   ```sh
+   brew uninstall --cask tailscale-app
+   ```
+   If it was installed another way, remove that application instead. Follow any
+   macOS prompts to remove its VPN/system extension, empty the Trash if needed,
+   and reboot before switching variants. Do not delete Tailscale state manually
+   or run a later `--zap` cleanup after the CLI daemon has been authenticated.
+3. From a local terminal in this checkout, apply the already-built configuration
+   with an explicit host. On `setsuna`:
+   ```sh
+   sudo darwin-rebuild switch --flake .#setsuna
+   ```
+   On `shimmer`, use `--flake .#shimmer`. Future switches can use the monitored
+   `just switch` recipe when the Mac's short hostname matches its flake host.
+   Activation refuses to proceed while `/Applications/Tailscale.app` exists,
+   before either launchd or Homebrew cleanup runs. Do not run the GUI alongside
+   the CLI daemon. Start a fresh shell to discard the old Fish alias.
+4. Authenticate the native daemon and enable its SSH server. On `setsuna`:
+   ```sh
+   sudo /run/current-system/sw/bin/tailscale up --ssh --hostname=setsuna
+   ```
+   On `shimmer`, use `--hostname=shimmer`. Follow the sign-in link and approve
+   the device in the admin console if required. This may create a new node/IP;
+   keep the old console entry until the new one has been verified. For an
+   already-authenticated CLI node, use `sudo /run/current-system/sw/bin/tailscale
+   set --ssh` instead of resetting its other connection preferences with `up`.
+5. In the Tailscale admin console, ensure the tailnet policy permits both network
+   access to TCP 22 and SSH access as local user `ovy`. For personally owned,
+   untagged devices, these example rules restrict access to the source user's
+   own devices and require a periodic identity check:
+   ```json
+   "grants": [
+     {
+       "src": ["autogroup:member"],
+       "dst": ["autogroup:self"],
+       "ip": ["tcp:22"]
+     }
+   ],
+   "ssh": [
+     {
+       "action": "check",
+       "src": ["autogroup:member"],
+       "dst": ["autogroup:self"],
+       "users": ["ovy"]
+     }
+   ]
+   ```
+   Merge appropriate rules into the existing policy; do not replace it wholesale.
+   Tagged devices or devices owned by another identity need a suitably scoped
+   policy instead. Root SSH access is not granted by this example.
+6. On the Mac, check `tailscale status`, `tailscale ip -4`, and the managed
+   service with `sudo launchctl print system/com.tailscale.tailscaled`. The daemon
+   starts at boot and launchd restarts it if it exits. From `wallsocket`,
+   verify access to both hosts:
+   ```sh
+   tailscale ssh ovy@setsuna
+   tailscale ssh ovy@shimmer
+   ```
+   Use the new Tailscale IP or actual MagicDNS name if the name was deduplicated.
+   A headless SSH session does not guarantee access to macOS privacy-protected
+   folders; check on-device privacy permissions if needed. Reboot and retest
+   before relying on unattended access. Restarting `tailscaled` ends SSH sessions.
+
+To roll back, disable the Darwin daemon in the configuration and apply locally
+before reinstalling the GUI. Restore `tailscale-app` to the Homebrew cask list
+as well, so future cleanup does not remove it. Do not simply reinstall the GUI
+while the managed CLI daemon is still enabled. No VPN migration or remote
+activation is performed by editing these files.
+
 ## Default editor
 
 `myconfig.programs.editor.default` selects `"zed"` (the default) or `"vscodium"`

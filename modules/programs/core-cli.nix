@@ -58,10 +58,6 @@ delib.module {
     #   set fish_user_paths $fish_user_paths
     #   fish_add_path /opt/homebrew/bin
     # '';
-
-    programs.fish.loginShellInit = ''
-      alias tailscale /Applications/Tailscale.app/Contents/MacOS/Tailscale
-    '';
   };
 
   home.always = {
