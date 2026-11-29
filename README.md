@@ -197,6 +197,30 @@ Closing a pane running a command asks for confirmation; an idle shell closes
 directly. Scrollback search uses the existing `moor` pager, not an iTerm-style
 search overlay. Command notifications and scrollback settings are retained.
 
+## Tern
+
+The local `tern` flake package repackages the vendor's x86_64 Linux binary;
+`pkgs/tern.nix` patches its interpreter and runtime library paths and supplies a
+desktop entry. It is not installed by a host or selected as the default terminal.
+Try it with:
+
+```sh
+nix build --no-link .#tern
+nix run .#tern
+```
+
+Version 0.9.37's [archive](https://build.stencil.so/d/tern/20261127-204942-a0153cb/Tern-0.9.37-linux-x86_64.tar.gz)
+requires a Stencil login. Download it in a browser, then seed the hash-pinned
+`requireFile` source without putting credentials in Nix:
+
+```sh
+nix store add-file --name Tern-0.9.37-linux-x86_64.tar.gz ~/Downloads/Tern-0.9.37-linux-x86_64.tar.gz
+```
+
+Update the version, build URL, and source hash together for a new release.
+The Nix-store executable is immutable; updates should go through the derivation,
+not the application's self-updater.
+
 ## License
 
 All data in this repository is available in the public domain via the

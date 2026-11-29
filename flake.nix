@@ -95,9 +95,18 @@
         specialArgs = {inherit inputs moduleSystem homeManagerUser;};
       });
   in {
-    packages = forSystems (pkgs: {
-      iconifydl = pkgs.callPackage ./pkgs/iconifydl.nix {};
-    });
+    packages = forSystems (pkgs:
+      {
+        iconifydl = pkgs.callPackage ./pkgs/iconifydl.nix {};
+      }
+      // pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        tern =
+          (import nixpkgs {
+            system = pkgs.stdenv.hostPlatform.system;
+            config = import ./files/nixpkgs-config.nix;
+          }).callPackage
+          ./pkgs/tern.nix {};
+      });
 
     devShells = defaultForSystems (pkgs:
       pkgs.mkShell {
