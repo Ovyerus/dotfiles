@@ -1,7 +1,7 @@
 {
   lib,
   appimageTools,
-  requireFile,
+  fetchurl,
   stdenvNoCC,
   autoPatchelfHook,
   wrapGAppsHook3,
@@ -18,15 +18,10 @@
   ...
 }: let
   version = "1.2.0";
-  appimage = requireFile {
+  appimage = fetchurl {
     name = "statlocker-companion_${version}_amd64.AppImage";
-    url = "https://statlocker.gg/";
+    url = "https://updates.statlocker.gg/companion/${version}/statlocker-companion_${version}_amd64.AppImage";
     hash = "sha256-BrKFzjvSi2NvD3sn6xfvIVPKcOs/SU8glHsdrgzBClA=";
-    message = ''
-      Download the Linux x86_64 AppImage to ~/Downloads, then seed the required
-      file in the Nix store with:
-        nix store add-file --name statlocker-companion_${version}_amd64.AppImage ~/Downloads/statlocker-companion_amd64.AppImage
-    '';
   };
   extracted = appimageTools.extract {
     pname = "statlocker-companion";

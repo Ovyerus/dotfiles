@@ -88,13 +88,10 @@ AppImage FHS user namespace that prevents it reading Proton game processes.
 Launch `statlocker-companion` or its desktop entry; do not launch the original
 AppImage alongside it.
 
-Version 1.2.0 uses the manually downloaded AppImage as a hash-checked source.
-Seed it once before building (already done on wallsocket):
-
-```sh
-nix store add-file --name statlocker-companion_1.2.0_amd64.AppImage \
-  ~/Downloads/statlocker-companion_amd64.AppImage
-```
+Version 1.2.0 downloads its AppImage from the official versioned release URL,
+with a pinned SHA-256 hash. No manual download or Nix-store seeding is needed,
+including after garbage collection. Update the version and source hash together
+when upgrading the companion.
 
 The installation keeps the existing companion settings, database, and clips.
 It does not start automatically or change capture preferences. Keep in-app
