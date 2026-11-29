@@ -110,7 +110,7 @@
 
     devShells = defaultForSystems (pkgs:
       pkgs.mkShell {
-        buildInputs = [pkgs.just];
+        buildInputs = [pkgs.just pkgs.nix-output-monitor];
       });
 
     nixosConfigurations = mkConfigurations "nixos";

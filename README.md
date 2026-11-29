@@ -10,6 +10,17 @@ configurations. But there's nothing stopping you if you really want to do that.
 
 NixOS and nix-darwin entrypoints are in [./flake.nix](./flake.nix).
 
+## Rebuild output
+
+`just switch` (Linux/macOS) and `just boot` (Linux) stream structured Nix logs
+through `nix-output-monitor`. Failed rebuilds still fail the recipe. The monitor
+is installed through Home Manager and included in the dev shell, so
+`nix develop -c just switch` also works before the first activation.
+
+These remain deployment commands: `switch` activates the configuration and
+`boot` changes the next-boot generation. Monitoring does not change the target
+selection or make either command a validation-only build.
+
 ## Default editor
 
 `myconfig.programs.editor.default` selects `"zed"` (the default) or `"vscodium"`

@@ -25,7 +25,7 @@ Personal NixOS, nix-darwin, and Home Manager configurations for daily-driver mac
 Run from the repository root:
 
 ```sh
-nix develop                         # Dev shell; adds just
+nix develop                         # Dev shell; adds just and nix-output-monitor
 just --list                         # Available platform-specific recipes
 nix fmt                             # Alejandra; modifies source files
 nix build --no-link .#iconifydl       # Build local package without a result link
@@ -66,7 +66,7 @@ nix build --no-link .#darwinConfigurations.setsuna.system
 
 ## Runtime/Tooling Preferences
 
-Use Nix with `nix-command` and flakes enabled; deployed systems select Lix. The dev shell explicitly adds only `just`; do not assume it supplies every editor or QA tool. Optional direnv integration loads that shell through `.envrc`. Alejandra is the flake formatter; editor configuration also references `nil`.
+Use Nix with `nix-command` and flakes enabled; deployed systems select Lix. The dev shell adds `just` and `nix-output-monitor`; do not assume it supplies every editor or QA tool. Optional direnv integration loads that shell through `.envrc`. Alejandra is the flake formatter; editor configuration also references `nil`.
 
 Dependencies are managed through flake inputs and Nix derivations, not a Node/Bun package manager. macOS additionally uses Homebrew through declarative modules. Keep credentials out of tracked configuration; `age/`, `.direnv`, and `result` are ignored, not proof of a configured secrets workflow.
 
