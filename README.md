@@ -23,16 +23,32 @@ selection or make either command a validation-only build.
 
 ## Default editor
 
-`myconfig.programs.editor.default` selects `"zed"` (the default) or `"vscodium"`
-for `EDITOR`, `VISUAL`, Git, GitHub CLI, and jj, including jj's merge editor.
-For example, to switch a host back to VSCodium, add this to its `delib.host`:
+Zed is the default on every host for `EDITOR`, `VISUAL`, Git, GitHub CLI, and jj,
+including jj's merge editor. VSCodium is disabled by default, but its module,
+extensions, and settings remain available for later.
+
+On activation, text/source file associations follow the selected editor:
+Linux updates just those MIME entries in the existing writable `mimeapps.list`;
+macOS registers the current Home Manager app and uses `duti` for text/source
+UTIs and extensions. Browser/HTML, PDF, image, calendar, and directory defaults
+are not reassigned. An existing read-only MIME file must be reconciled first.
+These are per-user defaults, not destructive replacement of the association DB.
+
+Apply normally, then start a fresh login/session so already-running programs
+pick up the environment. No editor is launched during activation. On macOS,
+LaunchServices changes require the user's GUI context and have not been tested
+on-device here; Finder's Get Info > Open with > Change All is the fallback for
+an individual file type or an existing per-file override.
+
+To opt back into VSCodium on a host, enable it and change the shared selector:
 
 ```nix
+myconfig.programs.vscode.enable = true;
 myconfig.programs.editor.default = "vscodium";
 ```
 
-The selected editor's program module must remain enabled. Both editors can stay
-installed; this option only changes which one other tools launch.
+The selected editor must be enabled and have a non-null package. Disabling an
+editor does not delete its user data or its saved repository configuration.
 
 ## Albedo
 
