@@ -72,6 +72,6 @@ Dependencies are managed through flake inputs and Nix derivations, not a Node/Bu
 
 ## Testing & QA
 
-No repository-owned test suite, CI workflow, flake `checks`, or coverage threshold was found. Use the host evaluation commands above as the minimum configuration check, then build affected outputs when practical. Shared module or input changes should evaluate all three platform-matched hosts; host-only changes should evaluate that host. Both configuration sets expose all host names, so attribute existence alone does not prove platform suitability.
+The Qwen launcher has isolated stdlib tests: `python -B -m unittest discover -s files/qwen-image -p test_launcher.py`. They mock containers and downloads; they do not prove GPU inference. There is no general CI workflow, flake `checks`, or coverage threshold. Use the host evaluation commands above as the minimum configuration check, then build affected outputs when practical. Shared module or input changes should evaluate all three platform-matched hosts; host-only changes should evaluate that host. Both configuration sets expose all host names, so attribute existence alone does not prove platform suitability.
 
 Evaluation does not prove successful builds or runtime behavior. For service, desktop, or activation changes, verify the affected behavior on the intended machine after an explicitly requested deployment. Report which evaluation, build, and runtime checks actually ran; do not describe evaluation as a test-suite pass.

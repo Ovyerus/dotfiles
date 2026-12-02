@@ -1,0 +1,37 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+RUN --mount=type=cache,target=/var/cache/apt \
+    rm -f /etc/apt/apt.conf.d/docker-clean && apt-get update && \
+    apt-get install -y --no-install-recommends python3-venv libglib2.0-0 libgl1 miopen-hip=3.5.1.70204-93~24.04 \
+        hipblas=3.2.0.70204-93~24.04 \
+        hipblaslt=1.2.2.70204-93~24.04 \
+        hipfft=1.0.22.70204-93~24.04 \
+        hiprand=3.1.0.70204-93~24.04 \
+        hipsparse=4.2.0.70204-93~24.04 \
+        hipsolver=3.2.0.70204-93~24.04 \
+        rocsolver=3.32.0.70204-93~24.04 \
+        hipsparselt=0.2.6.70204-93~24.04 \
+        rccl=2.27.7.70204-93~24.04 \
+        rocblas=5.2.0.70204-93~24.04 \
+        rocm-smi-lib=7.8.0.70204-93~24.04 && \
+    rm -rf /var/lib/apt/lists/*
+RUN python3 -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
+COPY ComfyUI.tar.gz /tmp/ComfyUI.tar.gz
+RUN mkdir -p /opt/ComfyUI && tar -xzf /tmp/ComfyUI.tar.gz --strip-components=1 -C /opt/ComfyUI && rm /tmp/ComfyUI.tar.gz
+WORKDIR /opt/ComfyUI
+COPY requirements.lock /opt/requirements.lock
+RUN python -m pip install --no-cache-dir --find-links /wheels --no-deps --require-hashes -r /opt/requirements.lock && python -m pip check
+COPY gpu-check.py /opt/gpu-check.py
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/data \
+    XDG_CACHE_HOME=/data/cache \
+    HF_HOME=/data/cache/huggingface \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    TORCHINDUCTOR_CACHE_DIR=/data/cache/torchinductor \
+    TRITON_CACHE_DIR=/data/cache/triton \
+    MIOPEN_USER_DB_PATH=/data/cache/miopen
+ENTRYPOINT ["python", "main.py"]
+CMD ["--base-directory", "/data", "--listen", "0.0.0.0", "--port", "8188", "--disable-auto-launch", "--offline", "--disable-all-custom-nodes", "--use-pytorch-cross-attention"]

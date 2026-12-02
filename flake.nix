@@ -100,6 +100,7 @@
         iconifydl = pkgs.callPackage ./pkgs/iconifydl.nix {};
       }
       // pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        qwen-image = pkgs.callPackage ./pkgs/qwen-image.nix {};
         tern =
           (import nixpkgs {
             system = pkgs.stdenv.hostPlatform.system;

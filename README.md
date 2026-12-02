@@ -21,6 +21,52 @@ These remain deployment commands: `switch` activates the configuration and
 `boot` changes the next-boot generation. Monitoring does not change the target
 selection or make either command a validation-only build.
 
+## Qwen Image 2.1
+
+`myconfig.programs.qwen-image.enable` is opt-in and enabled only on `wallsocket`.
+It installs a manual `qwen-image` launcher, not a boot service. ComfyUI and AMD's
+ROCm runtime run in a dedicated rootless Podman store, separate from other
+containers. The web UI is published only at <http://127.0.0.1:8188>.
+
+Models, images, workflows, and container layers live under the private
+`/var/lib/qwen-image` directory on the root SSD, not the nearly-full `/home`.
+Normal activation creates that directory and grants the user `render` access;
+new group membership requires a fresh login. Before the first activation, create
+it manually and build a GC-rooted launcher without modifying your user profile:
+
+```sh
+sudo install -d -m 0700 -o ovy -g users /var/lib/qwen-image
+nix build --out-link /var/lib/qwen-image/launcher .#qwen-image
+/var/lib/qwen-image/launcher/bin/qwen-image setup
+/var/lib/qwen-image/launcher/bin/qwen-image start
+```
+
+After applying the configuration normally, use `qwen-image setup`, `start`,
+`status`, `logs`, and `stop` from any directory. `doctor` checks actual ROCm GPU,
+BF16, INT8, and Comfy Kitchen HIP ConvRot execution. `download` rechecks the three
+pinned models and resumes interrupted downloads. Existing mismatched model files
+are not overwritten; inspect them before removing or renaming them. Setup never
+queues image generation or opens a browser automatically. The first GPU check
+for an updated image can take a few minutes while Podman maps image ownership;
+subsequent launches reuse that mapping.
+
+Open the saved **Qwen Image 2.1** workflow in ComfyUI. It uses only built-in nodes,
+with 1024×1024, batch one, 25 steps and CFG 1 defaults. No extra prompt-enhancement
+model is required. The starter is installed only when absent, preserving edits.
+Outputs are in `/var/lib/qwen-image/workspace/output`, inputs in `workspace/input`,
+and saved workflows in `workspace/user/default/workflows`. `stop` preserves all
+of these, models, and build caches. `QWEN_IMAGE_HOME` can select another existing
+private, user-owned directory; `QWEN_IMAGE_RENDER_NODE` defaults to
+`/dev/dri/renderD128`. `start --port 8189` changes only the localhost host port.
+
+The base image digest, ComfyUI revision, Python dependency hashes, and three model
+SHA-256 hashes are pinned in `files/qwen-image/`. The core model files total about
+17.3 GB; allow substantial additional space for the runtime and caches. Models
+use the **Qwen Research License**, restricted to research/evaluation rather than
+commercial use. Review the [license](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE)
+before other uses. No custom nodes, extension manager, cloud partner nodes,
+privileged container, host IPC, or home-directory/socket mounts are enabled.
+
 ## Default editor
 
 Zed is the default on every host for `EDITOR`, `VISUAL`, Git, GitHub CLI, and jj,
