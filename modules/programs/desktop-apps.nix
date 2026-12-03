@@ -32,6 +32,7 @@ delib.module {
         # godot_4
         # handbrake
         heynote
+        herdr-desktop
         klog-time-tracker
         libreoffice
         losslesscut-bin
