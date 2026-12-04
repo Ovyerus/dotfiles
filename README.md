@@ -21,6 +21,9 @@ These remain deployment commands: `switch` activates the configuration and
 `boot` changes the next-boot generation. Monitoring does not change the target
 selection or make either command a validation-only build.
 
+Espanso is no longer installed or configured by this repository. Apply the
+configuration normally to remove its managed package, service, and text matches.
+
 ## Qwen Image 2.1
 
 `myconfig.programs.qwen-image.enable` is opt-in and enabled only on `wallsocket`.

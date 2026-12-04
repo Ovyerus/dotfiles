@@ -9,7 +9,6 @@ delib.host {
 
   myconfig.programs.chromium.enable = false;
   myconfig.programs.desktop-apps.enable = false;
-  myconfig.programs.espanso.enable = false;
   myconfig.programs.kitty.enable = false;
   myconfig.programs.syncthing.enable = false;
 }
