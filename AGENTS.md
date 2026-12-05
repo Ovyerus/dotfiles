@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Personal NixOS, nix-darwin, and Home Manager configurations for daily-driver machines. These are host-specific configurations, not a reusable application or turnkey setup for other users. `wallsocket` targets x86_64 Linux; `setsuna` and `shimmer` target Apple Silicon macOS.
+Personal NixOS, nix-darwin, and Home Manager configurations for daily-driver machines. These are host-specific configurations, not a reusable application or turnkey setup for other users. `wallsocket` targets x86_64 Linux; `setsuna` targets Apple Silicon macOS.
 
 ## Architecture & Data Flow
 
@@ -33,7 +33,6 @@ nix build --no-link .#iconifydl       # Build local package without a result lin
 # Evaluate host derivations without building or activating:
 nix eval --raw .#nixosConfigurations.wallsocket.config.system.build.toplevel.drvPath
 nix eval --raw .#darwinConfigurations.setsuna.system.drvPath
-nix eval --raw .#darwinConfigurations.shimmer.system.drvPath
 
 # Build-only system validation (use a matching builder/platform):
 nix build --no-link .#nixosConfigurations.wallsocket.config.system.build.toplevel
