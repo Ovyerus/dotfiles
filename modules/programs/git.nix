@@ -118,10 +118,8 @@ delib.module {
           solve = ["resolve" "--tool" "mergiraf"];
         };
 
-        git = {
-          sign-on-push = true;
-          write-change-id-header = true;
-        };
+        revsets.git-sign-on-push = "~signed() & mine()";
+        git.write-change-id-header = true;
 
         signing = {
           behavior = "drop";
