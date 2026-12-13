@@ -70,6 +70,7 @@ delib.module {
         qimgv
         remmina
         slack
+        spotifast
         vlc
         vorta
         vpkedit
